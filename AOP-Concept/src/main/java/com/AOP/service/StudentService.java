@@ -1,5 +1,6 @@
 package com.AOP.service;
 
+import com.AOP.annotation.TrackExecutionTime;
 import com.AOP.entity.Student;
 import com.AOP.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ public class StudentService {
 
         return studentResp;
     }
+    @TrackExecutionTime
     public List<Student> getAllStudent(){
         List<Student> studentList = studentRepository.findAll();
 
