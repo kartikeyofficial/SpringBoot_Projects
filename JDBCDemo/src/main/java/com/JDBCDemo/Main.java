@@ -8,14 +8,14 @@ public class Main {
 
         StudentRepository studentRepository = new StudentRepository();
 
-        studentRepository.createStudent(new Student("Rohan", "rohan@gmail.com", 21));
+        //studentRepository.createStudent(new Student("Rohan", "rohan@gmail.com", 21));
 
-//        studentRepository.updateStudent(
-//                new Student("Rohit Negi", "rohit@gmail.com", 26), 8L);
+       //studentRepository.updateStudent(
+                //new Student("Kumar Kartikey", "kumarkartikey10@gmail.com", 22), 2L);
 
-        //studentRepository.deleteStudent(9L);
+        studentRepository.deleteStudent(1L);
 
-//        studentRepository.getStudent();
+       studentRepository.getStudent();
 
     }
 }

@@ -45,35 +45,36 @@ public class StudentRepository {
 
     public void updateStudent(Student student, Long id) {
         String sql = """
-                     UPDATE students
+                     UPDATE students 
                      SET name = ?,
                          email = ?,
                          age = ?
                      WHERE id = ?
                      """;
+
         try(
-                Connection connection = DriverManager.getConnection(url, username, password);
-                PreparedStatement preparedStatement =
-                        connection.prepareStatement(sql);
-        ) {
+                Connection connection = DriverManager.getConnection(url,username,password);
+                PreparedStatement preparedStatement = connection.prepareStatement(sql);
+                ) {
 
-            preparedStatement.setString(1, student.getName());
+            preparedStatement.setString(1,student.getName());
             preparedStatement.setString(2, student.getEmail());
-            preparedStatement.setInt(3, student.getAge());
-            preparedStatement.setLong(4, id);
+            preparedStatement.setInt(3,student.getAge());
+            preparedStatement.setLong(4,id);
 
-            int rowAffected =  preparedStatement.executeUpdate();
+            int rowAffected = preparedStatement.executeUpdate();
 
-            if(rowAffected == 1) {
-                System.out.println("Update operation successful");
+            if (rowAffected==1) {
+                System.out.println("Update Operation Successfully");
+            }else {
+                System.out.println("Updation Failed");
             }
-            else {
-                System.out.println("Updation failed");
-            }
+
         }
-        catch(SQLException e) {
-            System.out.println("Database connection failed");
-            e.printStackTrace();
+        catch (SQLException ex){
+            System.out.println("Database Connection makes Failed");
+            ex.printStackTrace();
+
         }
     }
 
