@@ -11,7 +11,7 @@ public class StudentRepository {
     String username = "kartikey_user";
     String password = "Adesh@123";
 
-    public void createStudent(Student student) {
+    public void createStudent(Student student)  {
         String sql = """
                          INSERT INTO students(name, email, age)
                          VALUES(?, ?, ?)
