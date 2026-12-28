@@ -2,6 +2,7 @@ package com.hibernateFundamental.service;
 
 import com.hibernateFundamental.entity.Student;
 import com.hibernateFundamental.repository.StudentRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,18 +13,28 @@ public class StudentService {
         this.studentRepository = studentRepository;
 
     }
-    public Student createStudent(Student student){
+    @Transactional
+    public void createStudent(Student student){
+        studentRepository.save(student);
 
-      return null;
     }
+    @Transactional
     public Student getStudent(Long id){
-        return null;
+        return studentRepository.findById(id);
     }
-    public Student updateStudent(Long id,Student student){
-        return null;
+    public void updateStudent(Long id,Student student){
+        Student studentResp = studentRepository.findById(id);
+        studentResp.setName(student.getName());
+        studentResp.setEmail(student.getEmail());
+        studentResp.setAge(student.getAge());
     }
     public void deleteStudent(Long id){
+        Student student = studentRepository.findById(id);
 
+        if (student == null){
+            throw new RuntimeException("Student not Found");
+        }
+        studentRepository.remove(student);
     }
 
 }

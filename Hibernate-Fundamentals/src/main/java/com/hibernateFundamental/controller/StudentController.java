@@ -14,9 +14,9 @@ public class StudentController {
         this.studentService = studentService;
     }
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        Student response = studentService.createStudent(student);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<String> createStudent(@RequestBody Student student){
+       studentService.createStudent(student);
+        return ResponseEntity.ok("Student Record Created Successfully");
     }
     @GetMapping("/{id}")
     public ResponseEntity<Student> getStudent(@PathVariable Long id){
@@ -24,9 +24,9 @@ public class StudentController {
         return ResponseEntity.ok(response);
     }
     @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id,@RequestBody Student student){
-        Student response = studentService.updateStudent(id,student);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<String> updateStudent(@PathVariable Long id,@RequestBody Student student){
+        studentService.updateStudent(id,student);
+        return ResponseEntity.ok("Record Updated Successfully");
     }
     @DeleteMapping
     public ResponseEntity<String> deleteStudent(@PathVariable Long id){
