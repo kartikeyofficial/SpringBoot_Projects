@@ -1,23 +1,42 @@
 package com.hibernateFundamental.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "students")
 public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long id;
-    String name;
-    String email;
-    int age;
+    @Column(name="student_id")
+    private long id;
+    @Column(name="student_name",
+    nullable = false)
+    private String name;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "student_gender",
+    nullable = false)
+    private StudentGender gender;
+    @Column(name="student_email",
+    nullable = false)
+    private String email;
+    @Column(name="student_age",
+    nullable = false)
+    private int age;
+    @Embedded
+    @Column(name = "Student_address",
+    nullable = false)
+    private Address address;
 
-    public Student(String name, String email, int age) {
+    public Student(){
+
+    }
+
+    public Student(String name, StudentGender gender, String email, int age, Address address) {
         this.name = name;
+        this.gender = gender;
         this.email = email;
         this.age = age;
+        this.address = address;
     }
 
     public long getId() {
@@ -36,6 +55,14 @@ public class Student {
         this.name = name;
     }
 
+    public StudentGender getGender() {
+        return gender;
+    }
+
+    public void setGender(StudentGender gender) {
+        this.gender = gender;
+    }
+
     public String getEmail() {
         return email;
     }
@@ -50,5 +77,13 @@ public class Student {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

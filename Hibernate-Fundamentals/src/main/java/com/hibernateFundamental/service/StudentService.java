@@ -22,12 +22,18 @@ public class StudentService {
     public Student getStudent(Long id){
         return studentRepository.findById(id);
     }
+    @Transactional
     public void updateStudent(Long id,Student student){
         Student studentResp = studentRepository.findById(id);
+        if (studentResp == null){
+            throw new RuntimeException("Record Not Found");
+        }
         studentResp.setName(student.getName());
+        studentResp.setGender(student.getGender());
         studentResp.setEmail(student.getEmail());
         studentResp.setAge(student.getAge());
     }
+    @Transactional
     public void deleteStudent(Long id){
         Student student = studentRepository.findById(id);
 

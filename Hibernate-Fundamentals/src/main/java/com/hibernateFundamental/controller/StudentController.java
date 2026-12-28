@@ -28,9 +28,9 @@ public class StudentController {
         studentService.updateStudent(id,student);
         return ResponseEntity.ok("Record Updated Successfully");
     }
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteStudent(@PathVariable Long id){
         studentService.deleteStudent(id);
-        return ResponseEntity.ok("Student Record Delete  Successfully");
+        return ResponseEntity.ok("Student Record Deleted Successfully");
     }
 }
