@@ -23,20 +23,63 @@ public class Student {
     nullable = false)
     private int age;
     @Embedded
-    @Column(name = "Student_address",
-    nullable = false)
-    private Address address;
+    @AttributeOverrides({
+            @AttributeOverride(
+                    name = "houseNo",
+                    column = @Column(name = "current_houseNo")
+            ),
+            @AttributeOverride(
+                    name = "street",
+                    column = @Column(name = "current_street")
+            ),
+            @AttributeOverride(
+                    name = "city",
+                    column = @Column(name = "current_city")
+            ),
+            @AttributeOverride(
+                    name = "state",
+                    column = @Column(name = "current_state")
+            ),
+            @AttributeOverride(
+                    name = "pinCode",
+                    column = @Column(name = "current_pinCode")
+            )
+    })
+    private Address currentAddress;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(
+                    name = "houseNo",
+                    column = @Column(name = "permanent_houseNo")
+            ),
+            @AttributeOverride(
+                    name = "street",
+                    column = @Column(name = "permanent_street")
+            ),
+            @AttributeOverride(
+                    name = "city",
+                    column = @Column(name = "permanent_city")
+            ),
+            @AttributeOverride(
+                    name = "state",
+                    column = @Column(name = "permanent_state")
+            ),
+            @AttributeOverride(
+                    name = "pinCode",
+                    column = @Column(name = "permanent_pinCode")
+            )
+    })
+    private Address permanentAddress;
 
-    public Student(){
+    public Student(){}
 
-    }
-
-    public Student(String name, StudentGender gender, String email, int age, Address address) {
+    public Student(String name, StudentGender gender, String email, int age, Address currentAddress, Address permanentAddress) {
         this.name = name;
         this.gender = gender;
         this.email = email;
         this.age = age;
-        this.address = address;
+        this.currentAddress = currentAddress;
+        this.permanentAddress = permanentAddress;
     }
 
     public long getId() {
@@ -79,11 +122,19 @@ public class Student {
         this.age = age;
     }
 
-    public Address getAddress() {
-        return address;
+    public Address getCurrentAddress() {
+        return currentAddress;
     }
 
-    public void setAddress(Address address) {
-        this.address = address;
+    public void setCurrentAddress(Address currentAddress) {
+        this.currentAddress = currentAddress;
+    }
+
+    public Address getPermanentAddress() {
+        return permanentAddress;
+    }
+
+    public void setPermanentAddress(Address permanentAddress) {
+        this.permanentAddress = permanentAddress;
     }
 }
